@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Timer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+  background: radial-gradient(circle at center, #0b0b45 40%, #000022 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+    .birthday-heading {
+      font-size: 8vw;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff8bd5, #ffcc70, #70e2ff, #c38bff);
+      background-size: 400% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff66ff;
+      animation: shimmer 5s linear infinite, pulse 3s ease-in-out infinite, float 4s ease-in-out infinite;
+      margin: 0;
+      padding: 20px;
+      z-index: 3;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 100% center; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.95; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ccc;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .timer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px 20px;
+      border-radius: 25px;
+      backdrop-filter: blur(6px);
+      z-index: 2;
+      width: 90%;
+      max-width: 700px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .unit {
+      text-align: center;
+      min-width: 80px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .unit:hover {
+      transform: scale(1.1);
+    }
+
+    .number {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #ffccff;
+      text-shadow: 0 0 10px #ff99ff, 0 0 20px #ff66ff;
+      animation: glowDigits 2s ease-in-out infinite alternate;
+    }
+
+    .label {
+      font-size: 1rem;
+      color: #aaa;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @keyframes glowDigits {
+      0% {
+        text-shadow: 0 0 5px #ff66ff;
+      }
+      100% {
+        text-shadow: 0 0 20px #ffccff;
+      }
+    }
+
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .stars span {
+      position: absolute;
+      display: block;
+      width: 2px;
+      height: 2px;
+      background: white;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .number { font-size: 2.2rem; }
+      .label { font-size: 0.9rem; }
+    }
+    .flirty-quotes {
+  margin-top: 50px;
+  padding: 30px;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+  color: #ffe6f9;
+  animation: fadeIn 2s ease-in-out 1;
+}
+
+.flirty-quotes h3 {
+  font-size: 1.8rem;
+  color: #ffb6f2;
+  margin-bottom: 15px;
+  text-shadow: 0 0 5px #ff66cc;
+}
+
+.flirty-quotes ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.flirty-quotes li {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  padding-left: 1.2em;
+  position: relative;
+  line-height: 1.6;
+}
+
+.flirty-quotes li::before {
+  content: "💌";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(0.15rem);
+  font-size: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+  </style>
+</head>
+<body>
+
+  <h1 class="birthday-heading">🎉 HAPPY BIRTHDAY KANI  🎉</h1>
+  <h2>!!!...MY SAD AND HAPPY LIFE STARTS AFTER YOUR BIRTH SISTER...!!!</h2>
+
+  <div class="timer" id="birthdayTimer">
+    <div class="unit"><div class="number" id="days">0</div><div class="label">Days</div></div>
+    <div class="unit"><div class="number" id="hours">0</div><div class="label">Hours</div></div>
+    <div class="unit"><div class="number" id="minutes">0</div><div class="label">Minutes</div></div>
+    <div class="unit"><div class="number" id="seconds">0</div><div class="label">Seconds</div></div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <div class="stars" id="stars"></div>
+
+  <script>
+    const birthday = new Date("2007-03-17T00:00:00");
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - birthday;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+    for (let i = 0; i < 100; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 10 + 5,
+        color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+        tilt: Math.random() * 10 - 10
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.lineWidth = c.r;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+        ctx.lineTo(c.x + c.tilt, c.y + c.d);
+        ctx.stroke();
+      });
+      moveConfetti();
+    }
+
+    function moveConfetti() {
+      confetti.forEach(c => {
+        c.y += Math.cos(c.d) + 1 + c.r / 2;
+        if (c.y > canvas.height) {
+          c.x = Math.random() * canvas.width;
+          c.y = -10;
+        }
+      });
+    }
+
+    setInterval(drawConfetti, 33);
+  </script>
+
+  <script>
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+      let star = document.createElement('span');
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.animationDuration = `${Math.random() * 3 + 1}s`;
+      starsContainer.appendChild(star);
+    }
+  </script>
+  <div class="flirty-quotes">
+  <h3>💖 Just a few things I want to tell my amazing sister 💖</h3>
+<ul>
+  <li>Hehe 🤩 age increase aayiduchu 🤓… but don’t worry, you’re still my forever young sister,😜🎂</li>
+  <li>If sisters were stars, you’d be the brightest one in my sky ✨</li>
+  <li>Life sometimes gets tough, but having a sister like you makes everything easier 🤗</li>
+  <li>Your smile can brighten even the worst of my days 😊</li>
+  <li>You don’t need magic—your presence itself makes everything happier ✨❤️</li>
+  <li>And marakkadha… no matter what happens, your brother will always be there for you 😌🤝</li>
+</ul>
+  </ul>
+</div>
+
+</body>
+</html>
